@@ -9095,13 +9095,17 @@ Heavy hours (PM2.5 ≥ 150): 1854 of 13831
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">):</span>
             <span class="n">row</span><span class="o">=</span><span class="n">interval_stats</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">target</span><span class="p">,</span><span class="n">g</span><span class="o">.</span><span class="n">lo</span><span class="p">,</span><span class="n">g</span><span class="o">.</span><span class="n">hi</span><span class="p">,</span><span class="n">gname</span><span class="p">);</span> <span class="n">row</span><span class="p">[</span><span class="s2">"Model"</span><span class="p">]</span><span class="o">=</span><span class="n">name</span><span class="p">;</span> <span class="n">interval_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Residual 80% bounds"</span><span class="p">);</span> <span class="n">show_table</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">residual_bounds</span><span class="p">),</span> <span class="s2">"</span><span class="si">%.2f</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:12px 0 4px 0'&gt;&lt;b&gt;1. Residual 80% bounds&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">residual_bounds</span><span class="p">),</span> <span class="s2">"</span><span class="si">%.2f</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">interval_report</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">interval_rows</span><span class="p">)[[</span><span class="s2">"Model"</span><span class="p">,</span><span class="s2">"Group"</span><span class="p">,</span><span class="s2">"N"</span><span class="p">,</span><span class="s2">"Coverage"</span><span class="p">,</span><span class="s2">"MeanWidth"</span><span class="p">]]</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Interval report"</span><span class="p">);</span> <span class="n">show_table</span><span class="p">(</span><span class="n">interval_report</span><span class="o">.</span><span class="n">round</span><span class="p">({</span><span class="s2">"Coverage"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="s2">"MeanWidth"</span><span class="p">:</span><span class="mi">3</span><span class="p">}),</span> <span class="s2">"</span><span class="si">%.3f</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:16px 0 4px 0'&gt;&lt;b&gt;2. Interval report&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">interval_report</span><span class="o">.</span><span class="n">round</span><span class="p">({</span><span class="s2">"Coverage"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="s2">"MeanWidth"</span><span class="p">:</span><span class="mi">3</span><span class="p">}),</span> <span class="s2">"</span><span class="si">%.3f</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">pivot_cov</span><span class="o">=</span><span class="n">interval_report</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"Group"</span><span class="p">,</span><span class="n">columns</span><span class="o">=</span><span class="s2">"Model"</span><span class="p">,</span><span class="n">values</span><span class="o">=</span><span class="s2">"Coverage"</span><span class="p">)</span>
 <span class="n">pivot_w</span><span class="o">=</span><span class="n">interval_report</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"Group"</span><span class="p">,</span><span class="n">columns</span><span class="o">=</span><span class="s2">"Model"</span><span class="p">,</span><span class="n">values</span><span class="o">=</span><span class="s2">"MeanWidth"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Coverage"</span><span class="p">);</span> <span class="n">show_table</span><span class="p">(</span><span class="n">pivot_cov</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="s2">"</span><span class="si">%.3f</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Mean width"</span><span class="p">);</span> <span class="n">show_table</span><span class="p">(</span><span class="n">pivot_w</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="s2">"</span><span class="si">%.2f</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:16px 0 4px 0'&gt;&lt;b&gt;3. Coverage&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">pivot_cov</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="s2">"</span><span class="si">%.3f</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:16px 0 4px 0'&gt;&lt;b&gt;4. Mean width&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">pivot_w</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="s2">"</span><span class="si">%.2f</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Keep one key plot: intervals on pollution spikes</span>
 <span class="n">best_i</span><span class="o">=</span><span class="n">interval_report</span><span class="p">[</span><span class="n">interval_report</span><span class="o">.</span><span class="n">Group</span><span class="o">==</span><span class="s2">"all"</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"Coverage"</span><span class="p">,</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"Model"</span><span class="p">]</span>
@@ -9121,9 +9125,8 @@ Heavy hours (PM2.5 ≥ 150): 1854 of 13831
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Residual 80% bounds
-</pre>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<p style="margin:12px 0 4px 0"><b>1. Residual 80% bounds</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -9157,10 +9160,8 @@ Heavy hours (PM2.5 ≥ 150): 1854 of 13831
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-Interval report
-</pre>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<p style="margin:16px 0 4px 0"><b>2. Interval report</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -9281,10 +9282,8 @@ Interval report
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-Coverage
-</pre>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<p style="margin:16px 0 4px 0"><b>3. Coverage</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -9348,10 +9347,8 @@ Coverage
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-Mean width
-</pre>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<p style="margin:16px 0 4px 0"><b>4. Mean width</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -9439,7 +9436,12 @@ Mean width
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Conclusion">Conclusion<a class="anchor-link" href="#Conclusion">¶</a></h2><p>Boosting is most accurate on 11 May 2016 – 27 Feb 2017 (~1.4 better than Ridge; ~5.6 on heavy hours); Ridge also beats persistence. Strengths: Use of time split, leak-safe lags and missing flags, plus fair test environment with 80% coverage and width of confidence intervals per station and spikes. Limitations: Use of 2 stations only, no prediction of the following day’s weather, average heavy hour MAE of ~112, scaling not used. Useful for routine operations, not isolated smog incidents. Recommend boosting + check with Ridge, flag gaps/wide risk and add weather and additional stations. Human review of spikes. Currently pilot only — not for automatic deployment. <code>RANDOM_STATE=42</code>.</p>
+<h2 id="Conclusion">Conclusion<a class="anchor-link" href="#Conclusion">¶</a></h2><p>Boosting is most accurate on 11 May 2016 – 27 Feb 2017 (~1.4 better than Ridge; ~5.6 on heavy hours); Ridge also beats persistence.</p>
+<ul>
+<li><strong>Strengths:</strong> Use of time split, leak-safe lags and missing flags, plus fair test environment with 80% coverage and width of confidence intervals per station and spikes.</li>
+<li><strong>Limitations:</strong> Use of 2 stations only, no prediction of the following day’s weather, average heavy hour MAE of ~112, scaling not used.</li>
+</ul>
+<p>Useful for routine operations, not isolated smog incidents. Recommend boosting + check with Ridge, flag gaps/wide risk and add weather and additional stations. Human review of spikes. Currently pilot only — not for automatic deployment. <code>RANDOM_STATE=42</code>.</p>
 </div>
 </div>
 </div>
