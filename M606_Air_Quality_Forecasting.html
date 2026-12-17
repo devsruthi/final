@@ -7942,11 +7942,11 @@ a.anchor-link {
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"None of </span><span class="si">{</span><span class="n">STATIONS</span><span class="si">}</span><span class="s2"> found. In files: </span><span class="si">{</span><span class="n">before</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">)</span><span class="si">}</span><span class="s2"> csv | stations </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">station</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> rows"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">raw</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">}</span><span class="s2"> | duplicates: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">duplicated</span><span class="p">([</span><span class="s1">'station'</span><span class="p">,</span><span class="s1">'timestamp'</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:12px 0 4px 0'&gt;&lt;b&gt;1. Descriptive statistics&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:20px 0 6px 0'&gt;&lt;b&gt;1. Descriptive statistics&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">measures</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"index"</span><span class="p">:</span><span class="s2">"feature"</span><span class="p">}),</span> <span class="s2">"</span><span class="si">%.1f</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:16px 0 4px 0'&gt;&lt;b&gt;2. Missing value rate&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:24px 0 6px 0'&gt;&lt;b&gt;2. Missing value rate&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"missing_rate"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"index"</span><span class="p">:</span><span class="s2">"column"</span><span class="p">})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="s2">"</span><span class="si">%.4f</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:16px 0 4px 0'&gt;&lt;b&gt;3. PM2.5 by station&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:24px 0 6px 0'&gt;&lt;b&gt;3. PM2.5 by station&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"station"</span><span class="p">)[</span><span class="s2">"PM2.5"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"count"</span><span class="p">,</span><span class="s2">"mean"</span><span class="p">,</span><span class="s2">"median"</span><span class="p">,</span><span class="s2">"min"</span><span class="p">,</span><span class="s2">"max"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="s2">"</span><span class="si">%.1f</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -7968,7 +7968,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<p style="margin:12px 0 4px 0"><b>1. Descriptive statistics</b></p>
+<p style="margin:20px 0 6px 0"><b>1. Descriptive statistics</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -8117,7 +8117,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<p style="margin:16px 0 4px 0"><b>2. Missing value rate</b></p>
+<p style="margin:24px 0 6px 0"><b>2. Missing value rate</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -8214,7 +8214,7 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<p style="margin:16px 0 4px 0"><b>3. PM2.5 by station</b></p>
+<p style="margin:24px 0 6px 0"><b>3. PM2.5 by station</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -8403,14 +8403,14 @@ a.anchor-link {
 <span class="n">train</span><span class="p">,</span><span class="n">test</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">t_tr</span><span class="p">))]</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">t_te</span><span class="p">))]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">X_train</span><span class="p">,</span><span class="n">X_test</span><span class="p">,</span><span class="n">y_train</span><span class="p">,</span><span class="n">y_test</span><span class="o">=</span><span class="n">train</span><span class="p">[</span><span class="n">num</span><span class="o">+</span><span class="n">cat</span><span class="p">],</span> <span class="n">test</span><span class="p">[</span><span class="n">num</span><span class="o">+</span><span class="n">cat</span><span class="p">],</span> <span class="n">train</span><span class="o">.</span><span class="n">target</span><span class="p">,</span> <span class="n">test</span><span class="o">.</span><span class="n">target</span>
 <span class="k">assert</span> <span class="n">train</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">&lt;</span><span class="n">test</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Time-ordered split complete (test_size=0.2, shuffle=False)."</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:20px 0 6px 0'&gt;&lt;b&gt;1. Time-ordered split complete (test_size=0.2, shuffle=False)&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
 <span class="n">split_summary</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
     <span class="p">{</span><span class="s2">"set"</span><span class="p">:</span><span class="s2">"train"</span><span class="p">,</span><span class="s2">"start"</span><span class="p">:</span><span class="nb">str</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span><span class="s2">"end"</span><span class="p">:</span><span class="nb">str</span><span class="p">(</span><span class="n">train</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span><span class="s2">"rows"</span><span class="p">:</span><span class="nb">len</span><span class="p">(</span><span class="n">train</span><span class="p">)},</span>
     <span class="p">{</span><span class="s2">"set"</span><span class="p">:</span><span class="s2">"test"</span><span class="p">,</span><span class="s2">"start"</span><span class="p">:</span><span class="nb">str</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span><span class="s2">"end"</span><span class="p">:</span><span class="nb">str</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">timestamp</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span><span class="s2">"rows"</span><span class="p">:</span><span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">)},</span>
 <span class="p">])</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">split_summary</span><span class="p">)</span>
 <span class="n">corr</span><span class="o">=</span><span class="n">train</span><span class="p">[</span><span class="n">num</span><span class="o">+</span><span class="p">[</span><span class="s2">"target"</span><span class="p">]]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">numeric_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="s2">"target"</span><span class="p">]</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"target"</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Strongest correlations with target"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:24px 0 6px 0'&gt;&lt;b&gt;2. Strongest correlations with target&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">corr</span><span class="o">.</span><span class="n">tail</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"corr_with_target"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"index"</span><span class="p">:</span><span class="s2">"feature"</span><span class="p">}),</span> <span class="s2">"</span><span class="si">%.2f</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -8423,9 +8423,8 @@ a.anchor-link {
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Time-ordered split complete (test_size=0.2, shuffle=False).
-</pre>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<p style="margin:20px 0 6px 0"><b>1. Time-ordered split complete (test_size=0.2, shuffle=False)</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -8459,10 +8458,8 @@ a.anchor-link {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
-Strongest correlations with target
-</pre>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<p style="margin:24px 0 6px 0"><b>2. Strongest correlations with target</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -8845,7 +8842,7 @@ Strongest correlations with target
 <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">pred</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"Model"</span><span class="p">:</span><span class="n">k</span><span class="p">,</span> <span class="o">**</span><span class="n">metrics</span><span class="p">(</span><span class="n">y_test</span><span class="p">[</span><span class="n">seen</span><span class="p">],</span> <span class="n">v</span><span class="p">[</span><span class="n">seen</span><span class="p">])})</span>
 <span class="n">fair</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Model"</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;b&gt;1. Test metrics (observed PM2.5 hours only)&lt;/b&gt;"</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:20px 0 6px 0'&gt;&lt;b&gt;1. Test metrics (observed PM2.5 hours only)&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">fair</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="s2">"</span><span class="si">%.3f</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">best</span><span class="o">=</span><span class="n">fair</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"Persistence"</span><span class="p">)</span><span class="o">.</span><span class="n">MAE</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Best model by MAE: </span><span class="si">{</span><span class="n">best</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -8860,13 +8857,13 @@ Strongest correlations with target
     <span class="n">row</span><span class="o">=</span><span class="p">{</span><span class="s2">"Model"</span><span class="p">:</span><span class="n">k</span><span class="p">}</span>
     <span class="n">row</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="n">n</span><span class="p">:</span><span class="nb">round</span><span class="p">(</span><span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">target</span><span class="p">,</span><span class="n">g</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span><span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span><span class="n">g</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
     <span class="n">group_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;b&gt;2. MAE by group&lt;/b&gt;"</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:24px 0 6px 0'&gt;&lt;b&gt;2. MAE by group&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">group_rows</span><span class="p">),</span> <span class="s2">"</span><span class="si">%.2f</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">loss</span><span class="o">=</span><span class="n">final</span><span class="p">[</span><span class="s2">"Boosting"</span><span class="p">]</span><span class="o">.</span><span class="n">named_steps</span><span class="p">[</span><span class="s2">"model"</span><span class="p">]</span><span class="o">.</span><span class="n">train_score_</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Boosting loss </span><span class="si">{</span><span class="n">loss</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">loss</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="n">n</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"__"</span><span class="p">,</span><span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">final</span><span class="p">[</span><span class="s2">"Boosting"</span><span class="p">]</span><span class="o">.</span><span class="n">named_steps</span><span class="p">[</span><span class="s2">"preprocessor"</span><span class="p">]</span><span class="o">.</span><span class="n">get_feature_names_out</span><span class="p">()]</span>
 <span class="n">imp</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">final</span><span class="p">[</span><span class="s2">"Boosting"</span><span class="p">]</span><span class="o">.</span><span class="n">named_steps</span><span class="p">[</span><span class="s2">"model"</span><span class="p">]</span><span class="o">.</span><span class="n">feature_importances_</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">names</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;b&gt;3. Top features by importance&lt;/b&gt;"</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:24px 0 6px 0'&gt;&lt;b&gt;3. Top features by importance&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">imp</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="s2">"importance"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"index"</span><span class="p">:</span><span class="s2">"feature"</span><span class="p">}),</span> <span class="s2">"</span><span class="si">%.3f</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -8880,7 +8877,7 @@ Strongest correlations with target
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<b>1. Test metrics (observed PM2.5 hours only)</b>
+<p style="margin:20px 0 6px 0"><b>1. Test metrics (observed PM2.5 hours only)</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -8937,7 +8934,7 @@ Heavy hours (PM2.5 ≥ 150): 1854 of 13831
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<b>2. MAE by group</b>
+<p style="margin:24px 0 6px 0"><b>2. MAE by group</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -8985,7 +8982,7 @@ Heavy hours (PM2.5 ≥ 150): 1854 of 13831
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<b>3. Top features by importance</b>
+<p style="margin:24px 0 6px 0"><b>3. Top features by importance</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -9095,16 +9092,16 @@ Heavy hours (PM2.5 ≥ 150): 1854 of 13831
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">):</span>
             <span class="n">row</span><span class="o">=</span><span class="n">interval_stats</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">target</span><span class="p">,</span><span class="n">g</span><span class="o">.</span><span class="n">lo</span><span class="p">,</span><span class="n">g</span><span class="o">.</span><span class="n">hi</span><span class="p">,</span><span class="n">gname</span><span class="p">);</span> <span class="n">row</span><span class="p">[</span><span class="s2">"Model"</span><span class="p">]</span><span class="o">=</span><span class="n">name</span><span class="p">;</span> <span class="n">interval_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
 
-<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:12px 0 4px 0'&gt;&lt;b&gt;1. Residual 80% bounds&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:20px 0 6px 0'&gt;&lt;b&gt;1. Residual 80% bounds&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">residual_bounds</span><span class="p">),</span> <span class="s2">"</span><span class="si">%.2f</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">interval_report</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">interval_rows</span><span class="p">)[[</span><span class="s2">"Model"</span><span class="p">,</span><span class="s2">"Group"</span><span class="p">,</span><span class="s2">"N"</span><span class="p">,</span><span class="s2">"Coverage"</span><span class="p">,</span><span class="s2">"MeanWidth"</span><span class="p">]]</span>
-<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:16px 0 4px 0'&gt;&lt;b&gt;2. Interval report&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:24px 0 6px 0'&gt;&lt;b&gt;2. Interval report&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">interval_report</span><span class="o">.</span><span class="n">round</span><span class="p">({</span><span class="s2">"Coverage"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="s2">"MeanWidth"</span><span class="p">:</span><span class="mi">3</span><span class="p">}),</span> <span class="s2">"</span><span class="si">%.3f</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">pivot_cov</span><span class="o">=</span><span class="n">interval_report</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"Group"</span><span class="p">,</span><span class="n">columns</span><span class="o">=</span><span class="s2">"Model"</span><span class="p">,</span><span class="n">values</span><span class="o">=</span><span class="s2">"Coverage"</span><span class="p">)</span>
 <span class="n">pivot_w</span><span class="o">=</span><span class="n">interval_report</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="s2">"Group"</span><span class="p">,</span><span class="n">columns</span><span class="o">=</span><span class="s2">"Model"</span><span class="p">,</span><span class="n">values</span><span class="o">=</span><span class="s2">"MeanWidth"</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:16px 0 4px 0'&gt;&lt;b&gt;3. Coverage&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:24px 0 6px 0'&gt;&lt;b&gt;3. Coverage&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">pivot_cov</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="s2">"</span><span class="si">%.3f</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:16px 0 4px 0'&gt;&lt;b&gt;4. Mean width&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="s2">"&lt;p style='margin:24px 0 6px 0'&gt;&lt;b&gt;4. Mean width&lt;/b&gt;&lt;/p&gt;"</span><span class="p">))</span>
 <span class="n">show_table</span><span class="p">(</span><span class="n">pivot_w</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(),</span> <span class="s2">"</span><span class="si">%.2f</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># Keep one key plot: intervals on pollution spikes</span>
@@ -9126,7 +9123,7 @@ Heavy hours (PM2.5 ≥ 150): 1854 of 13831
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<p style="margin:12px 0 4px 0"><b>1. Residual 80% bounds</b></p>
+<p style="margin:20px 0 6px 0"><b>1. Residual 80% bounds</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -9161,7 +9158,7 @@ Heavy hours (PM2.5 ≥ 150): 1854 of 13831
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<p style="margin:16px 0 4px 0"><b>2. Interval report</b></p>
+<p style="margin:24px 0 6px 0"><b>2. Interval report</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -9283,7 +9280,7 @@ Heavy hours (PM2.5 ≥ 150): 1854 of 13831
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<p style="margin:16px 0 4px 0"><b>3. Coverage</b></p>
+<p style="margin:24px 0 6px 0"><b>3. Coverage</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
@@ -9348,7 +9345,7 @@ Heavy hours (PM2.5 ≥ 150): 1854 of 13831
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<p style="margin:16px 0 4px 0"><b>4. Mean width</b></p>
+<p style="margin:24px 0 6px 0"><b>4. Mean width</b></p>
 </div>
 </div>
 <div class="jp-OutputArea-child">
